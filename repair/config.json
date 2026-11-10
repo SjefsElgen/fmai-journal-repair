@@ -1,8 +1,8 @@
 {
   "name": "FMAI journal repair",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "slug": "fmai_journal_repair",
-  "description": "Phone upload and guarded repair of the existing local journal; no new producer",
+  "description": "Prepare the stopped journal safely while Zigbee2MQTT continues running",
   "arch": [
     "aarch64",
     "amd64"
