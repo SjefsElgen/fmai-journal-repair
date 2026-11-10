@@ -1,6 +1,6 @@
 {
   "name": "FMAI journal repair",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "fmai_journal_repair",
   "description": "Phone upload and guarded repair of the existing local journal; no new producer",
   "arch": [

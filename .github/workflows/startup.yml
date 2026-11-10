@@ -1,0 +1,26 @@
+name: Repair helper startup
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f repair/Dockerfile.amd64 -t repair:test repair
+      - run: |
+          python3 - <<'PYTEST'
+          import subprocess,json,time
+          cid=subprocess.check_output(['docker','run','-d','--network','none','--health-interval=2s','--health-start-period=1s','repair:test'],text=True).strip()
+          try:
+            for _ in range(30):
+              state=json.loads(subprocess.check_output(['docker','inspect',cid],text=True))[0]['State']
+              if not state['Running']:raise Exception('Helper exited')
+              if state.get('Health',{}).get('Status')=='healthy':break
+              time.sleep(1)
+            else:raise Exception('Health check did not pass')
+            subprocess.run(['docker','exec',cid,'node','-e',"Promise.all(['/_health','/','/status'].map(async p=>(await fetch('http://127.0.0.1:8099'+p)).status)).then(s=>{if(JSON.stringify(s)!=='[200,403,403]')process.exit(1)})"],check=True)
+            print(subprocess.check_output(['docker','logs',cid],text=True))
+          finally:subprocess.run(['docker','rm','-f',cid],stdout=subprocess.DEVNULL)
+          PYTEST

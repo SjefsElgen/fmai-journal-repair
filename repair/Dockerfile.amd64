@@ -1,3 +1,4 @@
 FROM ghcr.io/zigbee2mqtt/zigbee2mqtt-amd64@sha256:8766570ce67d252c2ef5b208c0fd3ba4eace6d97198d4173b2b80b539b80efbd
 COPY server.mjs packages.json /repair/
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --start-interval=2s CMD curl -fsS http://127.0.0.1:8099/_health || exit 1
 ENTRYPOINT ["node", "/repair/server.mjs"]
