@@ -5,7 +5,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {readdirSync,readFileSync,mkdirSync,writeFileSync,renameSync,lstatSync,existsSync,statfsSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-export const VERSION='1.0.3';
+export const VERSION='1.0.4';
 const ROOT=dirname(fileURLToPath(import.meta.url)),packages=JSON.parse(readFileSync(join(ROOT,'packages.json'))),OWN='local_fmai_z2m_journal',SOURCE='45df7312_zigbee2mqtt',OLD='7cdbb7797c1c7090cfdd85fa75e9fd03b77b958f85fa2110a4991cc3618754d1';
 const fail=code=>{throw Object.assign(Error(code),{code})},sha=b=>createHash('sha256').update(b).digest('hex');
 export function verifiedFiles(input,allowed=packages){
@@ -144,4 +144,8 @@ export function startServer({api,root='/local_apps',port=8099,trustedProxy='172.
   }catch(e){res.writeHead(400);res.end(e.code||'UPLOAD_FAILED')}
  }).listen(port,'0.0.0.0',()=>console.log('FMAI_JOURNAL_REPAIR_READY version='+VERSION+' port='+port));
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))startServer({api:async(path,method='GET',body)=>{if(!/^\/addons\/(?:local_fmai_z2m_journal|45df7312_zigbee2mqtt)\/(?:info|rebuild|update|options)$/.test(path)&&path!=='/store/reload')fail('SUPERVISOR_SCOPE');const r=await fetch('http://supervisor'+path,{method,headers:{authorization:'Bearer '+process.env.SUPERVISOR_TOKEN,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(600000)});if(!r.ok)fail('SUPERVISOR_REQUEST_FAILED');const out=await r.json();if(out.result!=='ok')fail('SUPERVISOR_REQUEST_REJECTED');return out.data}});
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ const server=startServer({api:async(path,method='GET',body)=>{if(!/^\/addons\/(?:local_fmai_z2m_journal|45df7312_zigbee2mqtt)\/(?:info|rebuild|update|options)$/.test(path)&&path!=='/store/reload')fail('SUPERVISOR_SCOPE');const r=await fetch('http://supervisor'+path,{method,headers:{authorization:'Bearer '+process.env.SUPERVISOR_TOKEN,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(600000)});if(!r.ok)fail('SUPERVISOR_REQUEST_FAILED');const out=await r.json();if(out.result!=='ok')fail('SUPERVISOR_REQUEST_REJECTED');return out.data}});
+ // Node runs as PID 1. Close ingress and let pending operations drain on manual stop.
+ for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>server.close());
+}

@@ -76,3 +76,7 @@ To test locally use Node 24 and set PACKAGES to the parent of the two unmodified
 fmai-z2m-journal-<version> directories and matching .tar.gz files, then run
 node --test stage.test.mjs. Tests use a temporary source directory and simulated
 Supervisor. The existing startup workflow requires no private inputs.
+
+## 1.0.4 — manual stop
+
+Close the ingress listener on SIGTERM or SIGINT and allow pending work to finish. Stop the helper after checking the final status.
