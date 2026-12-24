@@ -1,0 +1,60 @@
+{
+  "2.14.3-1.fmai.8": {
+    "commit": "9a8ecffcb2f7d5e829d249d48e770e0d7809762e",
+    "archive": "2eea08f006de6e902c5429e4e5797fb4f9452454bf0f0cb69f65e37fdfcdde9f",
+    "files": {
+      "Dockerfile": "22c041a7c3cf9d7abf1e57d0ca569d320b46c1dc3728f078d92da3af09551b71",
+      "Dockerfile.aarch64": "381f9f523bd18e36fcda0e34d22f2963f8d277829b0d9e2b78d5ce4b093c6684",
+      "Dockerfile.amd64": "22c041a7c3cf9d7abf1e57d0ca569d320b46c1dc3728f078d92da3af09551b71",
+      "config.json": "a05921131b2d38331ff119fb81fb6eba91671e0ecf505473bb9f69be02d14e90",
+      "fmai/control.mjs": "92d864515bef95dc02863f7a6e70e9215f30f6e8ff8ed27285912124ad28529d",
+      "fmai/native.cjs": "d14db3bd9250baa3b9814a33d2522633cd9dfc64d907af4d94a1aeeed9921da8",
+      "fmai/package-manifest.json": "e35b45af1fbbda8e497a7c6aceeba221e7217ec8f815ea0f6247bf4b2875ba56",
+      "fmai/runtime-target.json": "92944ce2dac90777dae77136f87bfc7049cfef884082dbed53c272f901c11b73",
+      "fmai/source/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "fmai/source/sensor-producer-protocol.js": "02bcd481c617f47d29194de76e5da8a8784131c5677ec9db2fc9020bad1df878",
+      "fmai/source/tools/ha-green-journal/live/daemon.mjs": "4003c450ab1c9aaaaa45f4ddf47abf0f6b9c0675bedfa534f537dd2c6842df62",
+      "fmai/source/tools/ha-green-journal/live/disk-recovery.mjs": "a6e0e6513f78db6b4a71af6b103edcc050a51d1b3e9ac79a5bafae76aef7a14e",
+      "fmai/source/tools/ha-green-journal/live/handoff.mjs": "87431c9a520816688be0824846dac683ace0f08bb5b71391b83c10750824978c",
+      "fmai/source/tools/ha-green-journal/live/native-archive-push.mjs": "f507b1a034a6e921e3d77ac8a1e913a6ccaa78d17e5bffdc81f302815536b961",
+      "fmai/source/tools/ha-green-journal/live/native-container.test.mjs": "928b347c7ee470b16878e5c682b2f68dd6590b6fe73d0617cb9f79c0dd490861",
+      "fmai/source/tools/ha-green-journal/live/native.mjs": "72a3f6087ad515046fd5ca4559d500a57f583c67cd798bea257eaf0cb081151c",
+      "fmai/source/tools/ha-green-journal/live/plug-profile.mjs": "5ab49101cb299f430be9af230a5b6a924ab7c25eecd44beed1899e1c59def5e2",
+      "fmai/source/tools/ha-green-journal/live/rpc.mjs": "efa3052941f9f54ff5ab2cd154664a096525c9eb5c2c21cb89b3b9b18e27029c",
+      "fmai/source/tools/ha-green-journal/live/source-compat.mjs": "5c54b92744dd5337acbcc63a6186c197a33f626e131c7ba3e0212a0414058ec3",
+      "fmai/source/tools/ha-green-journal/live/spool.mjs": "cb7c27dd7b7be3f425bf75d67a80bc53b53fe368c3774c8c3b1869b72040bec5",
+      "fmai/source/tools/ha-green-journal/live/spool.test.mjs": "aa98f9533bc7ba3a17bc485989579a2e07b0905451864536a4aac4b3f220c061",
+      "patch-native.mjs": "3334e591240a6197f754232957d005f8bfe93de68f77078fada531c1cfccfeee",
+      "source-compat.mjs": "5c54b92744dd5337acbcc63a6186c197a33f626e131c7ba3e0212a0414058ec3"
+    }
+  },
+  "2.14.3-1.fmai.9": {
+    "commit": "030b2bb51adad1b1fdf3f10c9ae954a1c5995fb6",
+    "archive": "8685cd8f337e34edb86d705a7243958ba7599e873a88ddb42d5d1ba5366cf4c7",
+    "files": {
+      "Dockerfile": "22c041a7c3cf9d7abf1e57d0ca569d320b46c1dc3728f078d92da3af09551b71",
+      "Dockerfile.aarch64": "381f9f523bd18e36fcda0e34d22f2963f8d277829b0d9e2b78d5ce4b093c6684",
+      "Dockerfile.amd64": "22c041a7c3cf9d7abf1e57d0ca569d320b46c1dc3728f078d92da3af09551b71",
+      "config.json": "7969340c754581018b02b6bf54b916caa6fa4e3afca5d5ae69f8137cb1ff762d",
+      "fmai/control.mjs": "92d864515bef95dc02863f7a6e70e9215f30f6e8ff8ed27285912124ad28529d",
+      "fmai/native.cjs": "d14db3bd9250baa3b9814a33d2522633cd9dfc64d907af4d94a1aeeed9921da8",
+      "fmai/package-manifest.json": "e35b45af1fbbda8e497a7c6aceeba221e7217ec8f815ea0f6247bf4b2875ba56",
+      "fmai/runtime-target.json": "92944ce2dac90777dae77136f87bfc7049cfef884082dbed53c272f901c11b73",
+      "fmai/source/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "fmai/source/sensor-producer-protocol.js": "02bcd481c617f47d29194de76e5da8a8784131c5677ec9db2fc9020bad1df878",
+      "fmai/source/tools/ha-green-journal/live/daemon.mjs": "4003c450ab1c9aaaaa45f4ddf47abf0f6b9c0675bedfa534f537dd2c6842df62",
+      "fmai/source/tools/ha-green-journal/live/disk-recovery.mjs": "a6e0e6513f78db6b4a71af6b103edcc050a51d1b3e9ac79a5bafae76aef7a14e",
+      "fmai/source/tools/ha-green-journal/live/handoff.mjs": "87431c9a520816688be0824846dac683ace0f08bb5b71391b83c10750824978c",
+      "fmai/source/tools/ha-green-journal/live/native-archive-push.mjs": "f507b1a034a6e921e3d77ac8a1e913a6ccaa78d17e5bffdc81f302815536b961",
+      "fmai/source/tools/ha-green-journal/live/native-container.test.mjs": "928b347c7ee470b16878e5c682b2f68dd6590b6fe73d0617cb9f79c0dd490861",
+      "fmai/source/tools/ha-green-journal/live/native.mjs": "72a3f6087ad515046fd5ca4559d500a57f583c67cd798bea257eaf0cb081151c",
+      "fmai/source/tools/ha-green-journal/live/plug-profile.mjs": "5ab49101cb299f430be9af230a5b6a924ab7c25eecd44beed1899e1c59def5e2",
+      "fmai/source/tools/ha-green-journal/live/rpc.mjs": "efa3052941f9f54ff5ab2cd154664a096525c9eb5c2c21cb89b3b9b18e27029c",
+      "fmai/source/tools/ha-green-journal/live/source-compat.mjs": "5c54b92744dd5337acbcc63a6186c197a33f626e131c7ba3e0212a0414058ec3",
+      "fmai/source/tools/ha-green-journal/live/spool.mjs": "cb7c27dd7b7be3f425bf75d67a80bc53b53fe368c3774c8c3b1869b72040bec5",
+      "fmai/source/tools/ha-green-journal/live/spool.test.mjs": "aa98f9533bc7ba3a17bc485989579a2e07b0905451864536a4aac4b3f220c061",
+      "patch-native.mjs": "ef4f42ee97d4a5d1fb4b85c1dd95281d4aa2747b658bc7d8ce9c36dd5985ebdc",
+      "source-compat.mjs": "5c54b92744dd5337acbcc63a6186c197a33f626e131c7ba3e0212a0414058ec3"
+    }
+  }
+}
