@@ -40,3 +40,39 @@ No source-radio stop or settings writes; no journal start. Use Supervisor update
 when the package version changes (rebuild is only valid for the same version).
 Verify installed journal version and unchanged radio state/policy before reporting
 prepared. An uncertain response is never retried automatically.
+
+## 1.0.3 — prepare .8 or .9 on the existing local volume
+
+Use the existing manual repair app through HA ingress. Keep it stopped outside maintenance.
+The old single-file repair form is for historical stopped installations only.
+For the .8/.9 form supply both unchanged tar.gz archives named in repair/releases.json.
+The ingress POST to stage accepts target (full version), previous (.8 base64) and
+candidate (.9 base64) as JSON with the page's X-Repair-Nonce. Read status after 202.
+A new start is required for a second operation. No archive or options belong in Git.
+
+The helper checks both archives, every file on disk, the installed version, available
+version, radio ownership, disabled automatic updates and available space. A successful
+stage keeps the existing radio owner running. It only reloads the store. The original
+source and verified return archive are under .fmai-repair-backups/<id>. No journal
+database, private runtime data or credentials are mounted, copied or restored.
+If interrupted, inspect installed and offered versions and the source backup before
+any further action. Do not automatically repeat a Supervisor request. If interrupted
+between directory renames, restore the verified original source directory from the
+backup before reloading the store.
+
+Confirm the source SHA and store version before the normal Supervisor update of
+local_fmai_z2m_journal. That update restarts the radio process. Stage alone does not
+establish continuous physical capture. Require independent proof of coverage through
+the restart before activation where zero measurement loss is required. Check the
+same producer, epoch, sequence, ACK progress, R2, Silver and Gold afterwards.
+To undo staging choose .8 with both reviewed packages. If .9 is installed, apply
+the .8 source through Supervisor update with the same continuity checks. Never
+uninstall, replace the volume, rewind the database or start a second coordinator.
+
+Build the helper from the exact release commit with the pinned Dockerfile.aarch64
+or Dockerfile.amd64 in repair (build context repair). To reproduce the source
+artifact use git archive --format=tar HEAD repair | gzip -n and sha256sum.
+To test locally use Node 24 and set PACKAGES to the parent of the two unmodified
+fmai-z2m-journal-<version> directories and matching .tar.gz files, then run
+node --test stage.test.mjs. Tests use a temporary source directory and simulated
+Supervisor. The existing startup workflow requires no private inputs.
