@@ -66,3 +66,15 @@ test('ingress requires nonce and accepts one request',async t=>{
  assert.equal((await post(nonce)).status,409);
  assert.equal((await (await fetch(url+'status')).json()).state,'staged');
 });
+
+test('manual stop drains ingress and exits successfully',async t=>{
+ const {spawn}=await import('node:child_process');
+ const {once}=await import('node:events');
+ const child=spawn(process.execPath,['repair/server.mjs'],{env:{},stdio:['ignore','pipe','inherit']});
+ t.after(()=>{if(child.exitCode===null&&!child.signalCode)child.kill()});
+ const exit=once(child,'exit');
+ const [ready]=await once(child.stdout,'data');
+ assert.match(String(ready),/FMAI_JOURNAL_REPAIR_READY/);
+ child.kill('SIGTERM');
+ assert.deepEqual(await exit,[0,null]);
+});

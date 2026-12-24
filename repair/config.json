@@ -1,6 +1,6 @@
 {
   "name": "FMAI journal repair",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "slug": "fmai_journal_repair",
   "description": "Stage verified .8/.9 journal source without interrupting radio, or prepare legacy stopped journal",
   "arch": [
